@@ -9,6 +9,8 @@ public class DiceRoll : MonoBehaviour
     private float Die1 = 0.0f;
     private float Die2 = 0.0f;
     private float Rolled = 0.0f;
+    //public GameObject Buff;
+
     //private float Wins = 0.0f;
 
     InputAction attackAction;
@@ -16,6 +18,10 @@ public class DiceRoll : MonoBehaviour
     void Start()
     {
         attackAction = InputSystem.actions.FindAction("Attack");
+
+        //rolledType = otherComponent.GetComponent<SkillBuff>();
+
+        //Buff = GameObject.Find("SkillBuff");
     }
 
     void Update()
