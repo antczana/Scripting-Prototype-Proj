@@ -9,6 +9,9 @@ public class DiceRoll : MonoBehaviour
     private float Die1 = 0.0f;
     private float Die2 = 0.0f;
     private float Rolled = 0.0f;
+    public SkillBuff skillBuff;
+    private float buffedPoints = 0.0f;
+
     //public GameObject Buff;
 
     //private float Wins = 0.0f;
@@ -39,9 +42,19 @@ public class DiceRoll : MonoBehaviour
             Die1 = Random.Range(1, 7);
             Die2 = Random.Range(1, 7);
 
-            Rolled = Die1 + Die2;
+            if(skillBuff.isBuffed == true)
+            {
+                buffedPoints = 2.0f;
+            }
+            else
+            {
+                buffedPoints = 0.0f;
+            }
 
-            RollResults.text = "Rolled: " + Die1 + ", " + Die2 + " = " + Rolled;
+            Rolled = Die1 + Die2 + buffedPoints;
+
+            RollResults.text = "Rolled: " + Die1 + ", " + Die2 + ", " + buffedPoints + " = " + Rolled;
+
         }
     }
 
