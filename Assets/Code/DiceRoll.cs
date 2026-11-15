@@ -12,27 +12,19 @@ public class DiceRoll : MonoBehaviour
     public SkillBuff skillBuff;
     private float buffedPoints = 0.0f;
 
-    //public GameObject Buff;
-
-    //private float Wins = 0.0f;
+    private float Wins = 0.0f;
+    public TMP_Text WinsResults = null;
 
     InputAction attackAction;
 
     void Start()
     {
         attackAction = InputSystem.actions.FindAction("Attack");
-
-        //rolledType = otherComponent.GetComponent<SkillBuff>();
-
-        //Buff = GameObject.Find("SkillBuff");
     }
 
     void Update()
     {
-        //if (attackAction.IsPressed())
-        //{
-            //Roll();
-        //}
+
     }
 
     private void OnTriggerStay(Collider other)
@@ -55,6 +47,12 @@ public class DiceRoll : MonoBehaviour
 
             RollResults.text = "Rolled: " + Die1 + ", " + Die2 + ", " + buffedPoints + " = " + Rolled;
 
+            if (Rolled > 7.0f)
+            {
+                Wins += 0.33f;
+                //Debug.Log(Mathf.RoundToInt(Wins));
+                WinsResults.text = "WINS: " + Mathf.RoundToInt(Wins);
+            }
         }
     }
 
