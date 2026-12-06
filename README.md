@@ -1,3 +1,16 @@
+(11/15/25) - DevLog Update:
+11/7 MILESTONE: This was my first attempt at getting the data from the Buff script to connect into the Dice Roll script so that the player could have the option of increasing their score. While it wasn't functional, I kept the updates as comments in case I was on the right track.
+
+11/13 MILESTONE: I was able to successfully connect the variable from the Buff script into the Dice Roll script.
+
+11/15 MILESTONE: I was able to create a successful "win" counter based on if the player scored greater than a 7.
+
+COMPLETED FEATURES: I was able to implement both of my Must-Have features, as shown above. I was unable to implement my Nice-To-Haves before the deadline, but those are mostly cosmetic features unrelated to the function of the game mechanic.
+
+ENGINEER'S JOURNAL: Not shockingly, my biggest issue came from connecting the variable across the scripts. For whatever reason, I had issues deducing the correct way to connect them, and it took some time fiddling with the game to get it figured out. Thankfully, I was able to get this resolved through careful research into the Unity engine. It also took some time to figure out how to make sure the Wins were being counted correctly. Once I figured out what I would need to do to resolve it, I just needed to figure out how to word my question while searching for it. While I was sad to not hit my Nice-To-Haves, my scope for my required changes was the perfect difficulty.
+
+AILOG: No AI was used at any point in the development of this code.
+
 (10/25/26) - DevLog Update:
 MILESTONES: For this sprint, I wanted to clean my code up by making a larger number of small files as opposed to keeping all of the code in one giant file. I also wanted to make it so that you would be required to be near the "NPCs" in order to activate the code, and that the user's view of turning the buff on/off or rolling the dice was nicer. If I had the time, I wanted to add the two scores together and to use that score to determine how many times the user "won."
 
