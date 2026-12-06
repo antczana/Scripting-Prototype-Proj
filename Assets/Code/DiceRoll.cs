@@ -14,18 +14,22 @@ public class DiceRoll : MonoBehaviour
 
     private float Wins = 0.0f;
     public TMP_Text WinsResults = null;
-    public UnityEngine.UI.Button ResetButton;
+    public TMP_Text WinCondition = null;
 
     InputAction attackAction;
+    InputAction resetAction;
 
     void Start()
     {
         attackAction = InputSystem.actions.FindAction("Attack");
+        resetAction = InputSystem.actions.FindAction("Jump");
+        WinCondition.enabled = !WinCondition.enabled;
     }
 
     void Update()
     {
-
+        WinsReset();
+        YouWon();
     }
 
     private void OnTriggerStay(Collider other)
@@ -59,7 +63,19 @@ public class DiceRoll : MonoBehaviour
 
     private void WinsReset()
     {
-        Wins = 0.0f;
+        if(resetAction.WasPressedThisFrame())
+        {
+            Wins = 0.0f;
+            WinsResults.text = "WINS: " + Wins;
+        }
+    }
+
+    private void YouWon()
+    {
+        if(Wins >= 10.0f)
+        {
+            WinCondition.enabled = WinCondition.enabled;
+        }
     }
 
 }
