@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 using TMPro;
+using System.Collections;
 
 public class DiceRoll : MonoBehaviour
 {
@@ -23,13 +24,13 @@ public class DiceRoll : MonoBehaviour
     {
         attackAction = InputSystem.actions.FindAction("Attack");
         resetAction = InputSystem.actions.FindAction("Jump");
-        WinCondition.enabled = !WinCondition.enabled;
+        WinCondition.enabled = false;
     }
 
     void Update()
     {
         WinsReset();
-        YouWon();
+        //YouWon();
     }
 
     private void OnTriggerStay(Collider other)
@@ -55,9 +56,11 @@ public class DiceRoll : MonoBehaviour
             if (Rolled > 7.0f)
             {
                 Wins += 0.33f;
-                //Debug.Log(Mathf.RoundToInt(Wins));
+                //Debug.Log(Wins);
                 WinsResults.text = "WINS: " + Mathf.RoundToInt(Wins);
             }
+
+            StartCoroutine(YouWonRoutine());
         }
     }
 
@@ -70,12 +73,27 @@ public class DiceRoll : MonoBehaviour
         }
     }
 
-    private void YouWon()
+    private IEnumerator YouWonRoutine()
     {
-        if(Wins >= 10.0f)
+        if (Wins > 7.0f)
         {
-            WinCondition.enabled = WinCondition.enabled;
+            WinCondition.enabled = true;
+            yield return new WaitForSeconds(3.0f);
+            Wins = 0.0f;
+            WinsResults.text = "WINS: " + Wins;
+            Die1 = 0.0f;
+            Die2 = 0.0f;
+            RollResults.text = "Rolled: " + Die1 + ", " + Die2 + ", " + buffedPoints + " = " + 0;
+            WinCondition.enabled = false;
         }
     }
+
+    //private void YouWon()
+    //{
+        //if(Wins >= 10.0f)
+        //{
+            //WinCondition.enabled = WinCondition.enabled;
+        //}
+    //}
 
 }

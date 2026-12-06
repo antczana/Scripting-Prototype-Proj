@@ -265,7 +265,7 @@ MonoBehaviour:
     Space to reset your wins
 
     Roll an 8 or higher to win-
-    can you get to 10 wins??
+    can you get to 8 wins??
 
 '
   m_isRightToLeft: 0
@@ -727,7 +727,7 @@ MonoBehaviour:
   RollResults: {fileID: 2043543305}
   skillBuff: {fileID: 1385892804}
   WinsResults: {fileID: 1949964521}
-  WinCondition: {fileID: 0}
+  WinCondition: {fileID: 783016500}
 --- !u!1 &1132951862
 GameObject:
   m_ObjectHideFlags: 0
@@ -1556,7 +1556,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 98, y: -267.625}
+  m_AnchoredPosition: {x: 98, y: -223}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1949964521
@@ -1693,7 +1693,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -264, y: 253.5}
+  m_AnchoredPosition: {x: -264, y: 219}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2043543305
@@ -1830,7 +1830,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -509, y: -242.625}
+  m_AnchoredPosition: {x: -509, y: -226}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2091099022
