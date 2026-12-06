@@ -14,6 +14,7 @@ public class DiceRoll : MonoBehaviour
 
     private float Wins = 0.0f;
     public TMP_Text WinsResults = null;
+    public UnityEngine.UI.Button ResetButton;
 
     InputAction attackAction;
 
@@ -29,7 +30,7 @@ public class DiceRoll : MonoBehaviour
 
     private void OnTriggerStay(Collider other)
     {
-        if (attackAction.WasPressedThisFrame())
+        if(attackAction.WasPressedThisFrame())
         {
             Die1 = Random.Range(1, 7);
             Die2 = Random.Range(1, 7);
@@ -54,6 +55,11 @@ public class DiceRoll : MonoBehaviour
                 WinsResults.text = "WINS: " + Mathf.RoundToInt(Wins);
             }
         }
+    }
+
+    private void WinsReset()
+    {
+        Wins = 0.0f;
     }
 
 }
