@@ -1,3 +1,16 @@
+(12/6/25) - Devlog Update:
+11/30 MILESTONE: While there are no commits on this date, I did spend some time looking at my code to see if there were any changes I could make to the dice roll. At the time, I couldn't find anything that felt satisfactory.
+
+12/5 MILESTONE: I began creating a clear beginning/middle/end structure to my game, including a button to reset wins in the middle of the loop.
+
+12/6 MILESTONE 1: I realized that the "click on a button" feature would not work when my click was being used for something else, so I got rid of it and focused on the end-state text.
+
+12/6 MILESTONE 2: At this point, I was able to finish my full game loop, including having the game reset after completion.
+
+12/6 MILESTONE 3: Finally, I took one last look on my click and interact buttons and found a way to make it run slightly better. (It's still not perfect, but it doesn't register three rolls for every click anymore.)
+
+POSTMORTEM: When I think about the full semester, I'm proud of how true I was able to keep to my initial vision for this final executable. I was able to include, to some degree, every feature that I had planned on adding! The interaction system has been the backbone of this project, and it probably wouldn't exist without it. I also found that keeping code in one place and limiting my references across scripts made things feel less overwhelming, and it seems to help with the stability of my code. Figuring out how to run my dice roll and skill buff was a full-semester challenge, since my mind only required it to run briefly and without any button presses. I was able to find workarounds to the fact that the code ran every frame of the button press through experimentation and flexible thinking, including the major changes I made near the end of the production cycle.
+
 (11/15/25) - DevLog Update:
 11/7 MILESTONE: This was my first attempt at getting the data from the Buff script to connect into the Dice Roll script so that the player could have the option of increasing their score. While it wasn't functional, I kept the updates as comments in case I was on the right track.
 
