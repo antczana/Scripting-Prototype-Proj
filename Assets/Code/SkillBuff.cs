@@ -9,6 +9,7 @@ public class SkillBuff : MonoBehaviour
     public TMP_Text BuffText = null;
 
     InputAction interactAction;
+    private bool Pressing = false;
 
     void Start()
     {
@@ -27,16 +28,23 @@ public class SkillBuff : MonoBehaviour
     {
         if (interactAction.WasPressedThisFrame())
         {
-            if (!isBuffed)
+            if (Pressing == false)
             {
-                isBuffed = true;
-            }
-            else
-            {
-                isBuffed = false;
-            }
+                Pressing = true;
 
-            BuffText.text = "Buffed? " + isBuffed;
+                if (!isBuffed)
+                {
+                    isBuffed = true;
+                }
+                else
+                {
+                    isBuffed = false;
+                }
+
+                BuffText.text = "Buffed? " + isBuffed;
+                Pressing = false;
+            }
+            
         }
         
     }

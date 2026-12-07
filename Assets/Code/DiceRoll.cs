@@ -19,6 +19,7 @@ public class DiceRoll : MonoBehaviour
 
     InputAction attackAction;
     InputAction resetAction;
+    private bool clicking = false;
 
     void Start()
     {
@@ -37,30 +38,38 @@ public class DiceRoll : MonoBehaviour
     {
         if(attackAction.WasPressedThisFrame())
         {
-            Die1 = Random.Range(1, 7);
-            Die2 = Random.Range(1, 7);
-
-            if(skillBuff.isBuffed == true)
+            if(clicking == false) 
             {
-                buffedPoints = 2.0f;
+                clicking = true;
+
+                Die1 = Random.Range(1, 7);
+                Die2 = Random.Range(1, 7);
+
+                if (skillBuff.isBuffed == true)
+                {
+                    buffedPoints = 2.0f;
+                }
+                else
+                {
+                    buffedPoints = 0.0f;
+                }
+
+                Rolled = Die1 + Die2 + buffedPoints;
+
+                RollResults.text = "Rolled: " + Die1 + ", " + Die2 + ", " + buffedPoints + " = " + Rolled;
+
+                if (Rolled > 7.0f)
+                {
+                    Wins += 0.5f;
+                    //Debug.Log(Wins);
+                    WinsResults.text = "WINS: " + Mathf.RoundToInt(Wins);
+                }
+
+                StartCoroutine(YouWonRoutine());
+                clicking = false;
             }
-            else
-            {
-                buffedPoints = 0.0f;
-            }
 
-            Rolled = Die1 + Die2 + buffedPoints;
-
-            RollResults.text = "Rolled: " + Die1 + ", " + Die2 + ", " + buffedPoints + " = " + Rolled;
-
-            if (Rolled > 7.0f)
-            {
-                Wins += 0.33f;
-                //Debug.Log(Wins);
-                WinsResults.text = "WINS: " + Mathf.RoundToInt(Wins);
-            }
-
-            StartCoroutine(YouWonRoutine());
+            
         }
     }
 
